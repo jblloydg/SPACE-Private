@@ -22,6 +22,7 @@
 | Version | Date | Notes |
 |---|---|---|
 | planning baseline | 2026-11-30 | CLAUDE.md, README, .gitignore, .env.example, role assignments, member prompts |
+| communication guide | 2026-11-30 | COMMUNICATION.md + issue templates pushed to SPACE, SPACE-FE, SPACE-BE |
 | four-repo setup | 2026-11-30 | SPACE-FE and SPACE-BE created from the SPACE baseline; §22 workflow; leader playbook with integration, release procedure and release gate |
 | planning update | 2026-11-30 | CLAUDE.md §20 anti-bottleneck rules + §21 status/next steps; short master prompt; PR + contract templates; driver settings |
 
