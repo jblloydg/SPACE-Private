@@ -24,6 +24,7 @@
 - [ ] Slot locking (transaction + `SELECT … FOR UPDATE` + expiring lock row)
 - [ ] Opaque IDs in QR codes and URLs
 - [ ] `.env` never committed; `.env.example` only
+- [ ] Dev-only login impossible in production (route only when APP_ENV=local + AUTH_DRIVER=dev; local requests only; refuse to boot in production with AUTH_DRIVER=dev) — CLAUDE.md §20-C
 
 ## System notes
 - Stack and architecture: see `CLAUDE.md` §7–§16.
