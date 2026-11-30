@@ -5,10 +5,12 @@
 ## Repositories
 | Repo | Purpose |
 |---|---|
-| Shared group repo: `jblloydg/SPACE` | What the 4 members see. No sensitive data. |
-| Private repo: `jblloydg/SPACE-Private` | Same code + sensitive files (this file, the security guide, accounts, private notes). |
+| `jblloydg/SPACE-FE` | Front-end pair's repo |
+| `jblloydg/SPACE-BE` | Back-end pair's repo |
+| `jblloydg/SPACE` | Integration hub; members pull from it. No sensitive data. |
+| `jblloydg/SPACE-Private` | Same code + sensitive files and the leader playbook (`.claude/CLAUDE.md`). |
 
-Both have the branches `main`, `release`, `stable`, `dev`. Feature branches live in the shared repo only.
+`SPACE` and `SPACE-Private` have `main`, `release`, `stable`, `dev`; team repos have `main`, `dev`. Flow: team repos → SPACE → SPACE-Private. Full procedure: `.claude/CLAUDE.md`.
 
 ## Sync procedure (every release)
 1. Merge into `release` → `main` → `stable` in the **shared** repo and tag the version.
@@ -20,6 +22,7 @@ Both have the branches `main`, `release`, `stable`, `dev`. Feature branches live
 | Version | Date | Notes |
 |---|---|---|
 | planning baseline | 2026-11-30 | CLAUDE.md, README, .gitignore, .env.example, role assignments, member prompts |
+| four-repo setup | 2026-11-30 | SPACE-FE and SPACE-BE created from the SPACE baseline; §22 workflow; leader playbook with integration, release procedure and release gate |
 | planning update | 2026-11-30 | CLAUDE.md §20 anti-bottleneck rules + §21 status/next steps; short master prompt; PR + contract templates; driver settings |
 
 ## Secrets and accounts
