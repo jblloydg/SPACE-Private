@@ -3,6 +3,7 @@
 > This file exists only in `SPACE-Private` (`.claude/` is git-ignored in the shared repos and force-added here).
 > Read it together with the root `CLAUDE.md` (project rules, §20 anti-bottleneck, §21 status, §22 four-repo workflow) and `PRIVATE-NOTES.md` (decision history and chat context).
 > The user is the **project leader, all-rounder and integrator**. Never make them re-explain anything written here.
+> **The leader builds only as part of integration:** the scaffold (Brief 00), the external service adapters (real versions behind the fakes), glue code connecting front end and back end, and fixes found while integrating. No separate feature modules are assigned to the leader; feature work belongs to the pairs.
 
 ---
 
