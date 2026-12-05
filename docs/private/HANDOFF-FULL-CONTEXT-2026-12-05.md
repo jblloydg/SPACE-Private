@@ -1,10 +1,10 @@
-# SPACE — Full context handoff for a new chat (back end: BE-1 + BE-2)
+# SPACE — Full-context handoff for a new chat (whole system)
 Written Dec 5, 2026 by the planning chat. Paste this whole file into the new chat (or attach it). It is self-contained.
 
 ---
 
 ## 0. Instructions for the new chat (read first)
-You are continuing a project with **the project leader** (the user). In this chat the leader will **build both back-end parts (BE-1 and BE-2)** with you, and first **re-check the existing BE-1 work** so it matches the leader's plan.
+You are continuing a project with **the project leader** (the user). This file carries the **entire context of the system**: the plan, every decision, the repos, the workflow, front end, back end and integration. The leader's immediate plan: build the back end (BE-1 and BE-2) in a new chat, starting by **re-checking the existing BE-1 work** against the plan (§7). Use this file for any other part of the system too.
 
 1. **Attach these repos** (GitHub):
    - `jblloydg/SPACE-Private`: the leader's private repo. It holds the master rules (`CLAUDE.md`), the leader playbook (`.claude/CLAUDE.md`), `PRIVATE-NOTES.md` (decision history) and `docs/private/` (this file, the brainstorming record).
@@ -13,7 +13,8 @@ You are continuing a project with **the project leader** (the user). In this cha
    - Optional: `jblloydg/SPACE` (integration hub), `jblloydg/SPACE-FE` (front-end team repo).
 2. **`CLAUDE.md` in SPACE-Private is the source of truth.** It has every rule, feature, table, endpoint, pattern and workflow. Sections that matter most for the back end: §3 roles, §4 business rules, §5 sign-in, §6 priorities, §9 patterns, §10 database, §11 sessions/cookies, §12 security, §13 REST API, §20 anti-bottleneck rules, §22 four-repo workflow.
 3. **Don't re-ask decided questions.** Only the ❓ items in §9 of this file are open, and each has a default.
-4. **Before any building, do the BE-1 alignment audit (§7)** and get the leader's decisions on the conflicts.
+4. **Before any back-end building, do the BE-1 alignment audit (§7)** and get the leader's decisions on the conflicts.
+5. Act as **planner/reviewer** (§4): write numbered Briefs for Claude Code, review its Reports, and keep `CLAUDE.md` §21 (status) current. Leader-only procedures (daily integration, release gate) are in `.claude/CLAUDE.md` of SPACE-Private.
 
 ---
 
@@ -64,7 +65,7 @@ You are continuing a project with **the project leader** (the user). In this cha
 
 ---
 
-## 3. Business rules the back end must enforce (summary of CLAUDE.md §3–§5)
+## 3. Business rules of the system (summary of CLAUDE.md §3–§5)
 **Roles** (a user can have several; `user_roles`): Student · Mayor · Faculty (Teacher) · Batch Adviser · Program Head · Admin.
 
 **Terms and sections**
@@ -202,7 +203,29 @@ You are continuing a project with **the project leader** (the user). In this cha
 
 ---
 
-## 5. Back-end scope
+## 5. Scope per part (whole system)
+**FE-1 (UI/UX lead, student and mayor pages)**
+- Figma style guide and prototype; base layout, design system, light/dark theme; responsive (percentage/relative sizes)
+- Pages: Google sign-in; first-login profile; **My Schedule** (day/week, "There's no class in this hour", change badges) + **download as image/PDF**; join requests (regular/irregular) + My Requests; Vacant Room Finder + room page; petitions (browse, sign, availability); My Attendance; notifications bell/page; announcements; settings (theme, preferred view)
+- Mayor: pending join requests with **Confirm only**
+- Screenshots of every student/mayor page
+
+**FE-2 (staff pages, shared JS)**
+- `api.js` (one fetch wrapper, envelope handling, CSRF header, **`USE_MOCKS` switch**); shared tables, modals, toasts, timetable grid; Chart.js
+- Faculty: timetable, claim offerings, meeting-slot editor, release slot, reservations (types, conflicts/suggestions, queue, overwrite with chain), **"[Name] is claiming this room…" indicator** (polls the lock endpoint), attendance roll call, enrolled list (remove), join confirmations
+- Batch Adviser: section manager with the code builder, assign subjects to sections, reassign claims, confirm/remove
+- Program Head: approvals, petition demand dashboard (open class, confirm claim), overwrite disputes (chain, undo), anonymous statistics
+- Admin: terms, pre-electives, rooms, subjects, users and roles, blocked dates and suspensions, Google Sheets import/export, settings, API keys, dashboard charts
+- Screenshots of every staff page
+
+**Front-end status (Dec 5):** nothing pushed to `jblloydg/SPACE-FE` and no forks found. The only UI so far: two wireframes in the proposal deck (My Schedule on a phone; Reserving a room) and Von's minimal PHP views (login, profile, `/demo/state`). Front-end work can start right away on mock JSON once contracts exist (convert Von's `docs/API.md` into per-module contracts).
+
+**Leader (L): integration**
+- Scaffold additions, **external adapters (real + fake)**, Observer/notification wiring, glue code, fixes found while integrating
+- Daily integration (back end first, then front end), the minimum demo path, milestone reports, security guide, documentation compilation (incl. AI disclosure), release gate, defense lead
+- Accounts to set up: Google Cloud (External/Testing consent screen with test users, OAuth web client with a localhost redirect URI, service account, Calendar + Sheets APIs, shared calendar), Brevo verified sender, reCAPTCHA keys (add `localhost`)
+
+### Back-end scope (detail)
 **BE-1 (Database & core)**
 - **All migrations** and seed data; ERD (MySQL Workbench, final by **Dec 15**)
 - Database Singleton; Session/Cookie/CSRF helpers; validation
@@ -286,7 +309,8 @@ Also verify:
 
 ---
 
-## 8. What still has to be built (back end)
+## 8. What still has to be built
+**Back end**
 1. **Integrate Von's BE-1** into `jblloydg/SPACE-BE` (after the audit fixes).
 2. **Scaffold additions** (leader-level): fake adapters + drivers, dev-only login, envelope tweak, per-module routes, API-key middleware hook.
 3. **BE-2 modules:**
@@ -302,6 +326,18 @@ Also verify:
 4. **Notifications** (Observer + Brevo/fake + in-app bell), blocked dates/holiday sync (Nager.Date → `blocked_dates`), Calendar/Sheets adapters (leader).
 5. **ERD final (Dec 15)**, migrations frozen for the database deadline.
 6. Hand contracts to the FE pair as each module is agreed.
+
+**Front end**
+1. Figma screens (key screens first: login, My Schedule, Vacant Room Finder, reservation with queue/overwrite, attendance, an admin screen).
+2. Base layout, theme and `api.js` with mocks.
+3. Pages per §5, built on mock JSON, then switched to the real API during integration.
+4. Screenshots of every page for the documentation.
+
+**Leader / integration**
+1. Bring Von's BE-1 into `jblloydg/SPACE-BE`, then into SPACE `dev`.
+2. Adapters, fakes, dev-only login; account setup.
+3. Daily integration + minimum demo path; milestone reports.
+4. Documentation (PDF/DOCX), ERD check, demo hosting decision, rehearsal, release gate → `v1.0.0` (Dec 21).
 
 ---
 
@@ -349,7 +385,7 @@ Also verify:
 
 ---
 
-## 11. Suggested first steps in the new chat
+## 11. Suggested first steps in the new chat (back-end-first plan)
 1. Attach the repos (§0), read `CLAUDE.md` + `.claude/CLAUDE.md` in SPACE-Private.
 2. Go through the **§7 audit** with the leader; get decisions on #2, #4, #8, #3 and #16.
 3. Write **Brief 01 – Bring BE-1 in**: import the fork into `jblloydg/SPACE-BE` `feature/be-core`, apply the agreed fixes (envelope, env name, per-module routes, released_by never exposed, rename the schedule-change table if decided), run the smoke test, open a PR into `dev`, and produce a Report.
@@ -357,3 +393,4 @@ Also verify:
 5. Write **Brief 02 – Scaffold additions** (fake adapters, drivers, dev-only login, API-key middleware).
 6. Then **BE-2 briefs** in build order: rooms + vacant finder → reservations + conflicts → release + queue → overwrite + locking → petitions → notifications wiring. Write each module's contract first for the FE pair.
 7. Lock the schema and ERD by **Dec 15**.
+8. In parallel, get the FE pair started: send them the contracts/`docs/API.md`, their prompts from `docs/planning/SPACE-Member-Prompts.md`, and ask for a Figma link and an `[UPDATE]`.
